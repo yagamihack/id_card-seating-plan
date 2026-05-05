@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Seating Arrangement Result</title>
+    <link rel="stylesheet" href="/static/stylex.css">
+</head>
+<body style="background: #f3f4f6; color: #333; padding: 40px; overflow-y: auto;">
+    <div style="max-width: 900px; margin: auto; background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 10px rgba(0,0,0,0.1);">
+        <h2 style="color: #112D4E; text-align: center;">Generated Seating Plan</h2>
+        
+        <div style="display: flex; gap: 15px; justify-content: center; margin-bottom: 20px;">
+            <a href="/download-seating" class="import-btn" style="text-decoration: none;">Download as CSV</a>
+            <a href="/" class="return-btn id-return-btn" style="text-decoration: none; padding: 12px 16px;">Back to Home</a>
+        </div>
+
+        <div style="overflow-x: auto; border: 1px solid #ddd; border-radius: 8px;">
+            <!-- Python dataframe ka HTML yahan aayega -->
+            {{ table|safe }}
+        </div>
+    </div>
+</body>
+</html>

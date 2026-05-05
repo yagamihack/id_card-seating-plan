@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>College Portal | SRGPC Sagar</title>
+    <link rel="stylesheet" href="/static/stylex.css">
+</head>
+<body> 
+    <!-- Pure CSS Navigation (No JavaScript) -->
+    <input type="checkbox" id="id-check" class="toggle-logic">
+    <input type="checkbox" id="seat-check" class="toggle-logic">
+
+    <!-- 1. Home Page -->
+    <div class="home-content">
+        <div class="logo-area">
+            <div class="logo-wrapper">
+                <img src="/static/logo.webp" alt="Logo" class="college-logo">
+            </div>
+        </div>
+        <div class="hero-text">
+            <h1>Sahodra Rai Government Polytechnic College</h1>
+            <p>Sagar, Madhya Pradesh</p>
+        </div>
+        
+        <div class="btn-grid" id="home-btn-grid">
+            <label for="id-check" class="portal-btn">ID Card Form</label>
+            <label for="seat-check" class="portal-btn">Seating Arrangement</label>
+        </div>
+        
+        <footer class="home-footer">
+            <p class="footer-text">S. R. Govt. Polytechnic College, Tilli Road, Sagar (M.P.)-470001</p>
+        </footer>
+    </div>
+
+    <!-- 2. ID Card Form Overlay -->
+    <div class="page-overlay id-page">
+        <div class="id-page-wrapper" style="justify-content: center; display: flex;">
+            <div class="id-form-panel" style="width: 100%; max-width: 600px;">
+                <form action="/generate-id-card" method="POST" enctype="multipart/form-data">        
+                    <h2 style="text-align: center; margin-bottom: 20px;">Fill Details for ID Card</h2>
+                    <div class="id-form-grid">
+                        <input type="text" name="name" placeholder="Full Name" required>
+                        <input type="text" name="father" placeholder="Father's Name" required>
+                        <input type="text" name="mother" placeholder="Mother's Name">
+                        <input type="text" name="enrollment" placeholder="Enrollment Number" required>
+                        <input type="text" name="branch" placeholder="Branch" required>
+                        <input type="text" name="contact" placeholder="Contact Number">
+                        <input type="text" name="email" placeholder="Email Address">
+                        <input type="text" name="adhar" placeholder="Aadhar Number">
+                        <input type="text" name="address" placeholder="Address">
+                        
+                        <div class="upload-section">
+                            <input type="file" name="photo" accept="image/*" id="file-upload" style="display: none;" required>
+                            <label for="file-upload" class="import-btn">Select Photograph</label>
+                        </div>
+                    </div>
+                    
+                    <div class="id-action-group">
+                       <button type="submit" class="main-login-btn submit-btn-green">SUBMIT & DOWNLOAD PDF</button>
+                       <label for="id-check" class="return-btn id-return-btn">← CANCEL</label>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. Seating Arrangement Form Overlay -->
+    <div class="page-overlay seat-page">
+        <div class="id-page-wrapper" style="justify-content: center; display: flex;">
+            <div class="id-form-panel" style="width: 100%; max-width: 600px;">
+                <!-- Python Flask ko data bhejega -->
+                <form action="/generate-seating" method="POST" enctype="multipart/form-data">
+                    <h2 style="text-align: center; margin-bottom: 20px;">Exam Seating Generator</h2>
+                    
+                    <div class="id-form-grid">
+                        <input type="number" name="rooms" placeholder="Number of Rooms" value="5" required>
+                        <input type="number" name="benches" placeholder="Benches per Room" value="10" required>
+                        <input type="number" name="seats" placeholder="Seats per Bench" value="5" required>
+                        
+                        <div class="upload-section">
+                            <input type="file" name="csvFile" accept=".csv" id="csv-upload" style="display: none;">
+                            <label for="csv-upload" class="import-btn">Upload Students CSV (Optional)</label>
+                        </div>
+                        <p style="font-size: 12px; color: #666; text-align: center;">Leave CSV blank to test with mock data.</p>
+                    </div>
+
+                    <div class="id-action-group">
+                        <button type="submit" class="main-login-btn submit-btn-green">GENERATE PLAN</button>
+                        <label for="seat-check" class="return-btn id-return-btn">← CANCEL</label>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

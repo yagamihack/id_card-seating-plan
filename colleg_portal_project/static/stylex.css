@@ -1,0 +1,67 @@
+* { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Arial, sans-serif; }
+
+body { background-color: #112D4E; color: #F9F7F7; overflow-x: hidden; }
+.toggle-logic { display: none; }
+
+.logo-wrapper {
+    width: 150px; height: 150px; background: white; border-radius: 50%;
+    border: 4px solid #3F72AF; display: flex; justify-content: center; align-items: center;
+    overflow: hidden; margin-bottom: 20px;
+}
+.college-logo { width: 90%; height: 90%; object-fit: contain; }
+
+.home-content {
+    display: flex; flex-direction: column; align-items: center; text-align: center;
+    height: 100vh; padding: 20px; position: relative;
+    background: url('OIP.webp');
+    background-size: cover; background-position: center; overflow: hidden;
+}
+.hero-text h1 { color: #112D4E; } /* Ya white kar lo apne according */
+
+.btn-grid { 
+    display: flex; gap: 15px; margin: 40px 0; flex-wrap: wrap; justify-content: center; max-width: 900px;
+}
+.portal-btn { 
+    background: #3F72AF; color: white; padding: 15px 25px; border-radius: 10px; cursor: pointer; 
+    font-weight: bold; min-width: 160px; text-align: center; transition: 0.3s; display: inline-block;
+}
+.portal-btn:hover { transform: translateY(-5px); box-shadow: 0 5px 15px rgba(0,0,0,0.3); }
+
+/* OVERLAY SYSTEM */
+.page-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 100; overflow-y: auto; }
+
+#id-check:checked ~ .id-page { 
+    display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,0.7);
+}
+#seat-check:checked ~ .seat-page { 
+    display: flex; align-items: center; justify-content: center; background: rgba(17, 45, 78, 0.9); 
+}
+
+.id-page, .seat-page { z-index: 2000; pointer-events: all; }
+
+.id-page-wrapper { width: min(1100px, 98%); display: grid; gap: 24px; max-height: 92vh; padding: 20px; }
+
+.id-form-panel { background: #fff; border-radius: 18px; padding: 24px; box-shadow: 0 18px 40px rgba(0,0,0,0.08); color: #333;}
+.id-form-grid { display: grid; gap: 14px; }
+.id-form-grid input {
+    width: 100%; padding: 14px 16px; border-radius: 14px; border: 1px solid #d9dfe8; background: #f7f9ff; color: #112d4e; font-size: 0.95rem;
+}
+.id-action-group { margin-top: 18px; display: flex; gap: 12px; flex-direction: column; }
+
+.return-btn, .id-return-btn { display: inline-block; padding: 12px 16px; border-radius: 12px; text-align: center; cursor: pointer; font-weight: 700; }
+.id-return-btn { background: #e74c3c; color: white; border: none; }
+.submit-btn-green { background-color: #27ae60; color: white; border: none; }
+
+.import-btn {
+    display: inline-block; background: #3f72af; color: white; padding: 12px 16px; border-radius: 12px; font-size: 0.95rem; width: 100%; text-align: center; cursor: pointer;
+}
+.main-login-btn { padding: 14px; border-radius: 8px; text-align: center; cursor: pointer; font-weight: bold; width: 100%; margin-top: 10px; transition: 0.3s; }
+
+.home-footer { position: absolute; bottom: 40px; width: 100%; padding: 0 20px; text-align: center; }
+.footer-text { font-size: 0.95rem; color: #F9F7F7; border-top: 1px solid rgba(255,255,255,0.2); display: inline-block; padding-top: 10px; }
+
+/* TABLE STYLES (For Seating Result) */
+.data-table { width: 100%; border-collapse: collapse; text-align: left; }
+.data-table th { background-color: #3F72AF; color: white; padding: 12px; }
+.data-table td { border-bottom: 1px solid #ddd; padding: 10px; color: #333; }
+.data-table tr:nth-child(even) { background-color: #f9f9f9; }
